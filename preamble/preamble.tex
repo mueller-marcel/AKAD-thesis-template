@@ -1,0 +1,87 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{xcolor}
+\usepackage[
+  left=45mm,
+  right=20mm,
+  top=30mm,
+  bottom=30mm,
+  includeheadfoot
+]{geometry}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{floatbytocbasic}
+\usepackage[german=quotes]{csquotes}
+\usepackage{pdfpages}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{supertabular}
+\usepackage{listings}
+\usepackage{newtxtext,newtxmath}
+
+\renewcommand{\lstlistingname}{Code}
+\renewcommand{\lstlistlistingname}{Codeverzeichnis}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  captionpos=b,
+  keywordstyle=\color{blue},
+  stringstyle=\color{magenta},
+  commentstyle=\color{gray},
+}
+
+\usepackage[
+	pdftitle={\Titel},
+	pdfsubject={\pdfsubject},
+	pdfauthor={\Name},
+	pdfkeywords={\pdfkeywords},
+	hyperfootnotes=false,
+	colorlinks=true,
+	linkcolor=black,
+	urlcolor=black,
+	citecolor=black
+]{hyperref}
+
+\usepackage[
+	acronym,
+	toc,
+	nopostdot,
+    nonumberlist
+]{glossaries}
+
+\makeglossaries
+
+\newfloat{Formel}{H}{for}
+\floatname{Formel}{Formel}
+\counterwithin{Formel}{chapter}
+
+\renewcommand\UrlFont{\color{black}\rmfamily\itshape}
+
+\renewcommand{\familydefault}{\rmdefault}
+\newcommand{\bflabel}[1]{\normalfont{\normalsize{#1}}\hfill}
+
+\usepackage[
+  backend=biber,
+  citestyle=authoryear,
+  bibstyle=authortitle,
+  autocite=footnote,
+  sorting=nyt,
+  giveninits=false,
+  isbn=true,
+  doi=true,
+  url=true
+]{biblatex}
+
+\DefineBibliographyStrings{ngerman}{
+  urlseen = {besucht am}
+}
+
+\setlength{\bibhang}{1.5em}
+\setlength{\bibitemsep}{0.5\baselineskip}
+
+\setlength{\footheight}{22pt}
+\setlength{\headheight}{22pt}

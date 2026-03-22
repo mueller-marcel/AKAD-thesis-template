@@ -1,0 +1,129 @@
+\documentclass[
+  12pt,
+  ngerman,
+  parskip,
+  numbers=noenddot,
+  listof=totoc,
+  bibliography=totoc
+]{scrreprt}
+
+% Einstellungen für das Gesamtdokument
+\input{settings}
+
+% Allgemeine Präambel für die Einbindung von Paketen
+\input{preamble/preamble}
+
+% Sonstige Hilfsfunktionen
+\input{preamble/commands}
+
+% Style Einstellungen
+\input{preamble/styles}
+
+\input{preamble/glossary}
+
+\addbibresource{literatur.bib}
+
+\begin{document}
+
+\input{preamble/title-page}
+
+\normalsize
+
+\begin{spacing}{1.0}
+
+% Inhaltsverzeichnis
+\tableofcontents
+
+% Abbildungsverzeichnis
+\listoffigures 
+
+% Tabellenverzeichnis %%%%%%%%%%%%%%%%%%%%%%
+\listoftables
+
+% Abkürzungsverzeichnis %%%%%%%%%%%%%%%%%%%%%%
+\printglossary[type=\acronymtype,title=Abkürzungsverzeichnis]
+
+\printglossary[title=Glossar]
+
+% Formelverzeichnis %%%%%%%%%%%%%%%%%%%%%%
+\listof{Formel}{Formelverzeichnis}
+
+% Codeverzeichnis
+\lstlistoflistings
+
+\end{spacing} 
+
+\clearpage
+
+\newcounter{romanPagenumber} 
+\setcounter{romanPagenumber}{\value{page}} % Roemische Seitenanzahl speichern.
+
+\pagenumbering{arabic}
+
+\begin{spacing}{1.5}
+
+% Einleitung
+\include{content/einleitung}
+
+%Grundlagen
+\include{content/grundlagen}
+
+%Hauppteil
+\include{content/hauptteil}
+
+%Schluss
+\include{content/schluss}
+
+\end{spacing}
+
+\clearpage
+
+\pagestyle{plain}
+
+% Anhang 
+\appendix
+\input{preamble/appendix}
+\clearpage
+
+% Literaturverzeichniss - Ab hier wieder Roemische Seitenzahlen
+
+\pagenumbering{Roman}
+\setcounter{page}{\theromanPagenumber}
+\printbibliography[title=\prefbiblioname]
+\onehalfspacing
+\clearpage
+
+\pagestyle{empty}
+\thispagestyle{empty}
+
+\begin{center}
+{\Large Eidesstattliche Erklärung}
+\end{center}
+
+\noindent
+Ich versichere, dass ich die vorliegende Arbeit selbstständig verfasst, keine 
+anderen als die angegebenen Quellen und Hilfsmittel benutzt sowie alle wörtlich 
+oder sinngemäß übernommenen Stellen in der Arbeit gekennzeichnet habe. Alle 
+Teile meiner Arbeit, die wortwörtlich oder dem Sinn nach anderen Werken 
+entnommen sind, wurden unter Angabe der Quelle kenntlich gemacht. Gleiches gilt 
+auch für Zeichnungen, Skizzen, bildliche Darstellungen sowie für Quellen aus dem 
+Internet, dazu zählen auch KI-basierte Anwendungen oder Werkzeuge. Die Arbeit 
+wurde in gleicher oder ähnlicher Form noch nicht als Prüfungsleistung 
+eingereicht.
+
+\vspace{3cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\rule{\textwidth}{0.4pt}\\
+(Datum, Ort)
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\rule{\textwidth}{0.4pt}\\
+(Unterschrift)
+\end{minipage}
+
+\clearpage
+
+\end{document}
